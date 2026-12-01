@@ -2,7 +2,7 @@
 
 # Picor brand toolkit
 
-**Version 1.1 · 2026-11-30 · Owner: Juan Torresel**
+**Version 1.2 · 2026-12-01 · Owner: Juan Torresel**
 
 The brand's guidelines, and the production files that implement them. Before this file the site had
 no reference for its logo, its red or its icons, and approximated all three — the result is measured
@@ -25,7 +25,7 @@ What stays out, and stays ignored:
 
 | Not tracked | Why |
 |---|---|
-| Print masters — the full-detail vector logotype (200 KB+ each), the 2048 px rasters | Weight with no use on a website. Held in the *Picor Brand Kit* folder; ask Juan |
+| Print masters — the full-detail vector logotype (200 KB+ each), the 2048 px rasters | Weight with no use on a website. Held in the *Brand Kit* folder of Picor's Google Drive; ask Juan |
 | The original photographic logo files | Source material, superseded by the vector redraw |
 | Editable sources (`*.ai`, `*.psd`, `*.fig`), and anything under `Branding/` | Still excluded by `.gitignore`, unchanged |
 | The illustrated manual (HTML and PDF) | It loads third-party fonts, which a new document here may not do (DEBT-04). This file is its content |
@@ -56,8 +56,10 @@ with one.**
 | Isotype, colour | `brand/isotype/isotype-color.svg` | Light surfaces |
 | Isotype, white | `brand/isotype/isotype-white.svg` | Brand red, or any dark surface |
 | Isotype, black | `brand/isotype/isotype-black.svg` | One-ink reproduction only |
+| Isotype, favicon | `brand/isotype/isotype-favicon.svg` | **16–48 px only.** No highlight, thicker stem — the full isotype's detail turns to mush at that size |
 
-All SVGs are flat fills — no gradients, filters or embedded rasters — and each is under 15 KB.
+All SVGs are flat fills — no gradients, filters or embedded rasters. The isotypes are under 10 KB;
+the logotypes are 30–36 KB, which is what keeping the brush texture of the lettering costs.
 
 ### Clear space and minimum size
 
@@ -115,8 +117,8 @@ Large display text and fills are unaffected. The rule is about small text only.
 
 ## Icons
 
-`brand/icons/` holds the set generated from the isotype: `favicon.ico` (16/32/48), `favicon-16x16.png`
-and `favicon-32x32.png` in colour on transparent, and `apple-touch-icon.png` (180),
+`brand/icons/` holds the generated set: `favicon.ico` (16/32/48), `favicon-16x16.png` and
+`favicon-32x32.png` from the favicon isotype, in colour on transparent, and `apple-touch-icon.png` (180),
 `android-chrome-192x192.png` and `android-chrome-512x512.png` as the **white isotype on solid Rojo
 Picor**. The last three are opaque on purpose: iOS paints transparency black.
 
@@ -127,3 +129,15 @@ The filenames match the ones the site already references, so applying them is a 
 A change to the brand is a change to `brand/brand.json`, this file and the affected assets in one
 commit, with the version raised. A logo file is replaced, never edited in place by hand: every one of
 them was generated, and a hand-tuned path is the first thing the next regeneration loses.
+
+## What these files are, and are not
+
+Every logo here was **traced from a single 3508 px JPEG**, in which the logotype is about 1700 px
+wide. No original design file was available. The chilli in the logotype is a flat redraw of the
+photograph in that JPEG; the lettering is traced from the scan with its brush texture kept.
+
+That is good enough for the site and for ordinary print. It is not a designer's master: **if the
+original vector file is ever found, it replaces everything under `brand/logo/`.**
+
+Version 1.2 (2026-12-01) retraced the logotypes — 1.1 had stair-stepped edges and a stray notch
+where the chilli meets the *P* — and added the favicon isotype.

@@ -1,8 +1,8 @@
 {
   "//": "Picor brand tokens and the production asset set. The prose is docs/brand-toolkit.md; this file is the machine-readable half, and it is also what makes every file under brand/ a referenced asset rather than an orphan.",
   "name": "Picor",
-  "version": "1.1",
-  "updated": "2026-11-30",
+  "version": "1.2",
+  "updated": "2026-12-01",
   "owner": "Juan Torresel",
   "colors": {
     "brand": {
@@ -56,7 +56,8 @@
     "isotype": {
       "color": "brand/isotype/isotype-color.svg",
       "white": "brand/isotype/isotype-white.svg",
-      "black": "brand/isotype/isotype-black.svg"
+      "black": "brand/isotype/isotype-black.svg",
+      "favicon": "brand/isotype/isotype-favicon.svg"
     },
     "icons": {
       "favicon-16": "brand/icons/favicon-16x16.png",
