@@ -17,6 +17,11 @@ cost** it cannot be prioritised against anything.
 Every entry here came from the [adoption baseline](adoption-baseline.md) of 2026-08-11. None of it
 was a mistake when it was written: the rules arrived four months after the site did.
 
+**Brand drift is not in this file.** The gap between the published site and the brand toolkit of
+2026-11-30 is measured in [`brand-alignment.md`](brand-alignment.md). It is kept apart because no
+handbook rule is being violated and no check can see it — but it is pending work all the same, and
+an agent asked to touch the logo, the red or the icons starts there.
+
 > **The bucket test.** Debt is a real violation that is expensive to fix and **safe to carry
 > meanwhile**. Anything contract-sensitive — a credential, an ungated endpoint, personal data with
 > no disclosure, a claim to the visitor that is false — is *not* debt however cheap it looks, and is
