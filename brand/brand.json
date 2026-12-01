@@ -1,0 +1,70 @@
+{
+  "//": "Picor brand tokens and the production asset set. The prose is docs/brand-toolkit.md; this file is the machine-readable half, and it is also what makes every file under brand/ a referenced asset rather than an orphan.",
+  "name": "Picor",
+  "version": "1.1",
+  "updated": "2026-11-30",
+  "owner": "Juan Torresel",
+  "colors": {
+    "brand": {
+      "rojo-picor":   { "hex": "#EA0F17", "rgb": [234, 15, 23],   "cmyk": [0, 94, 90, 8],   "use": "The brand red. Fills, the logo, large display text." },
+      "rojo-sombra":  { "hex": "#BD0A10", "rgb": [189, 10, 16],   "cmyk": [0, 95, 92, 26],  "use": "Shade inside the logo; hover and pressed states; small red text on light surfaces." },
+      "verde-aji":    { "hex": "#469D32", "rgb": [70, 157, 50],   "cmyk": [55, 0, 68, 38],  "use": "The chilli's cap in the logo, and nowhere else." },
+      "negro-carbon": { "hex": "#1A1A1A", "rgb": [26, 26, 26],    "cmyk": [0, 0, 0, 90],    "use": "Text and dark surfaces." },
+      "blanco-hueso": { "hex": "#FAF6F1", "rgb": [250, 246, 241], "cmyk": [0, 2, 4, 2],     "use": "Base surface." }
+    },
+    "logo-only": {
+      "brillo":       { "hex": "#FF6B66", "use": "Highlight on the drawn chilli. Not an interface colour." },
+      "verde-sombra": { "hex": "#2E7422", "use": "Shade on the chilli's cap. Not an interface colour." },
+      "tinta":        { "hex": "#141414", "use": "Lettering in the colour logotype." }
+    },
+    "extended-digital": {
+      "rojo-suave":  { "hex": "#E8503A", "use": "Small red text on carbon, where rojo-picor fails contrast." },
+      "terracota":   { "hex": "#C07A4B" },
+      "oliva":       { "hex": "#6B7B3A" },
+      "crema-calida": { "hex": "#F5EDE3" }
+    }
+  },
+  "typography": {
+    "logotype": "Custom lettering. Never set in a typeface.",
+    "display": { "family": "Outfit", "weights": [700, 800, 900] },
+    "body": { "family": "Inter", "weights": [400, 500, 600] },
+    "korean": { "family": "Noto Serif KR", "weights": [400, 700] }
+  },
+  "logo": {
+    "clear-space": "1X on every side, where X is the height of the chilli's green cap.",
+    "minimum-size": {
+      "isotype": { "digital-px": 24, "print-mm": 10 },
+      "logotype": { "digital-px-width": 120, "print-mm-width": 25 }
+    },
+    "never": [
+      "stretch or change its proportions",
+      "rotate or skew it",
+      "recolour it",
+      "add shadows, glows, gradients or outlines",
+      "lower its opacity",
+      "use the colour variant on a dark or low-contrast surface",
+      "recreate the lettering with a font"
+    ]
+  },
+  "assets": {
+    "logotype": {
+      "color": "brand/logo/picor-color.svg",
+      "white": "brand/logo/picor-white.svg",
+      "with-tagline-color": "brand/logo/picor-sabroso-color.svg",
+      "with-tagline-white": "brand/logo/picor-sabroso-white.svg"
+    },
+    "isotype": {
+      "color": "brand/isotype/isotype-color.svg",
+      "white": "brand/isotype/isotype-white.svg",
+      "black": "brand/isotype/isotype-black.svg"
+    },
+    "icons": {
+      "favicon-16": "brand/icons/favicon-16x16.png",
+      "favicon-32": "brand/icons/favicon-32x32.png",
+      "apple-touch": "brand/icons/apple-touch-icon.png",
+      "android-192": "brand/icons/android-chrome-192x192.png",
+      "android-512": "brand/icons/android-chrome-512x512.png",
+      "ico": "brand/icons/favicon.ico"
+    }
+  }
+}
