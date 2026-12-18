@@ -912,20 +912,6 @@
               </button>
             </div>
           </form>
-
-          <!-- Foodie CTA -->
-          <div class="contact__foodie">
-            <p>
-              <strong>¿Sos un foodie buscando formatos más chicos (250g / 500g)?</strong><br>
-              Dejanos tu mail y te avisamos cuando lancemos nuestra tienda online.
-            </p>
-            <div class="contact__foodie-form">
-              <input type="email" id="foodieEmail" placeholder="Tu email" aria-label="Email para notificación de tienda online">
-              <button class="btn btn--primary" type="button" id="foodieSubmit">
-                Avisarme
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -1196,32 +1182,6 @@
       contactForm.reset();
       contactForm.style.display = '';
       formSuccess.classList.remove('visible');
-    });
-
-    const foodieEmail = document.getElementById('foodieEmail');
-    const foodieSubmit = document.getElementById('foodieSubmit');
-
-    foodieSubmit.addEventListener('click', () => {
-      const mail = foodieEmail.value.trim();
-      if (!mail) {
-        alert('Ingresa tu email primero');
-        return;
-      }
-
-      // FIX-04 — misma razón que arriba: es una salida, no un alta. No existe lista de correo
-      // a la que dar de alta a nadie (OPEN-02), así que `generate_lead` describía algo que el
-      // negocio no tiene.
-      window.trackPicorEvent('messaging_intent', {
-        lead_type: 'store_waitlist',
-      });
-
-      const msg = encodeURIComponent(`Quiero que me avisen sobre la tienda online\n\nEmail: ${mail}`);
-      const waitlistUrl = `https://wa.me/5491134300029?text=${msg}`;
-
-      // FIX-03 — si el navegador bloquea la ventana, nada lo anuncia. Se lo decimos.
-      if (!window.open(waitlistUrl, '_blank')) {
-        alert('Tu navegador bloqueó la ventana de WhatsApp, así que el mensaje no salió. Escribinos directamente y te avisamos cuando abra la tienda.');
-      }
     });
   </script>
 

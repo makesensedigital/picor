@@ -1495,61 +1495,6 @@ a {
   justify-content: center;
 }
 
-/* Foodie CTA */
-.contact__foodie {
-  margin-top: 32px;
-  padding: 28px;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: var(--radius-md);
-  border: 1px dashed rgba(255, 255, 255, 0.1);
-  text-align: center;
-}
-
-.contact__foodie p {
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1.7;
-}
-
-.contact__foodie strong {
-  color: var(--red-soft);
-}
-
-.contact__foodie-form {
-  display: flex;
-  gap: 12px;
-  margin-top: 16px;
-  max-width: 400px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.contact__foodie-form input {
-  flex: 1;
-  padding: 12px 18px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 60px;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  outline: none;
-}
-
-.contact__foodie-form input::placeholder {
-  color: rgba(255, 255, 255, 0.25);
-}
-
-.contact__foodie-form input:focus {
-  border-color: var(--red-vibrant);
-}
-
-.contact__foodie-form .btn {
-  padding: 12px 24px;
-  white-space: nowrap;
-  font-size: 0.85rem;
-}
-
 /* ============================================
    PRESS / PRENSA
    ============================================ */
@@ -2482,10 +2427,6 @@ a {
     justify-content: center;
   }
   
-  .contact__foodie-form {
-    flex-direction: column;
-  }
-
 }
 
 /* ============================================
