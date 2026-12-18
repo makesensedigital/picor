@@ -35,7 +35,6 @@
   --font-display: 'Outfit', sans-serif;
   --font-korean: 'Noto Serif KR', serif;
   --font-body: 'Inter', sans-serif;
-  --font-brand: 'Berkshire Swash', cursive;
   
   /* Spacing */
   --section-padding: clamp(60px, 8vw, 120px);
@@ -334,73 +333,22 @@ a {
 }
 
 .nav__logo {
-  --brand-logo-text: var(--white);
   display: inline-flex;
   align-items: center;
   color: var(--white);
 }
 
-.brand-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  line-height: 1;
+/* The logotype is one SVG now (BRAND-03). Minimum rendered width 120px per the
+   toolkit; the only hover effect allowed on the mark is opacity. */
+.nav__logo-img {
+  display: block;
+  width: 132px;
+  height: auto;
+  transition: opacity var(--transition-mid);
 }
 
-.brand-logo__mark {
-  width: auto;
-  height: 1.4em;
-  flex-shrink: 0;
-  transform-origin: center;
-  transition: transform var(--transition-mid);
-  margin-right: -1px;
-  transform: translateY(2px);
-}
-
-.brand-logo__word {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-brand);
-  font-size: inherit;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  text-rendering: geometricPrecision;
-  transition: transform var(--transition-mid);
-}
-
-.brand-logo__i {
-  color: var(--red-vibrant);
-  margin-left: 0;
-  margin-right: -1px;
-}
-
-.brand-logo__cor {
-  color: var(--brand-logo-text, var(--carbon));
-}
-
-.nav__logo .brand-logo__cor,
-.footer__logo .brand-logo__cor,
-.footer__brand .brand-logo__cor {
-  color: var(--white);
-}
-
-.nav__logo .brand-logo {
-  font-size: 1.8rem;
-}
-
-.footer__logo .brand-logo,
-.footer__brand .brand-logo {
-  font-size: 2rem;
-}
-
-.nav__logo:hover .brand-logo__mark,
-.footer__logo:hover .brand-logo__mark {
-  transform: translateY(-1px) rotate(-2deg);
-}
-
-.nav__logo:hover .brand-logo__word,
-.footer__logo:hover .brand-logo__word {
-  transform: translateY(0);
+.nav__logo:hover .nav__logo-img {
+  opacity: 0.85;
 }
 
 .nav__links {
@@ -1635,18 +1583,14 @@ a {
 }
 
 .footer__logo {
-  --brand-logo-text: var(--white);
   display: inline-flex;
   align-items: center;
 }
 
-.footer__logo .brand-logo__mark {
-  width: 34px;
-  height: 60px;
-}
-
-.footer__logo .brand-logo__word {
-  font-size: 2.45rem;
+.footer__logo-img {
+  display: block;
+  width: 150px;
+  height: auto;
 }
 
 .footer__tagline {
@@ -1845,7 +1789,7 @@ a {
   position: absolute;
   top: 20px;
   left: 28px;
-  font-family: var(--font-brand);
+  font-family: var(--font-display);
   font-size: 5rem;
   color: var(--red-glow);
   line-height: 1;
@@ -2322,15 +2266,6 @@ a {
     display: flex;
   }
 
-  .brand-logo__mark {
-    width: 36px;
-    height: 64px;
-  }
-
-  .brand-logo__word {
-    font-size: 2.55rem;
-  }
-
   .nav__links {
     display: none;
     position: fixed;
@@ -2400,15 +2335,6 @@ a {
 }
 
 @media (max-width: 480px) {
-  .brand-logo__mark {
-    width: 32px;
-    height: 56px;
-  }
-
-  .brand-logo__word {
-    font-size: 2.15rem;
-  }
-
   .footer__brand {
     justify-content: center;
   }
