@@ -8,10 +8,11 @@
 /* --- CSS Custom Properties (Design Tokens) --- */
 :root {
   /* Colors */
-  --red-vibrant: #C62828;
-  --red-deep: #8E0000;
+  --red-vibrant: #EA0F17;
+  --red-deep: #BD0A10;
   --red-soft: #E8503A;
-  --red-glow: rgba(198, 40, 40, 0.15);
+  --red-text: #BD0A10;
+  --red-glow: rgba(234, 15, 23, 0.15);
   
   --carbon: #1A1A1A;
   --carbon-light: #2D2D2D;
@@ -45,7 +46,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
-  --shadow-red: 0 8px 30px rgba(198, 40, 40, 0.25);
+  --shadow-red: 0 8px 30px rgba(234, 15, 23, 0.25);
   
   /* Borders */
   --radius-sm: 8px;
@@ -174,11 +175,18 @@ a {
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--red-vibrant);
+  color: var(--red-text);
   margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* On carbon sections (#1A1A1A) the brand red fails contrast for this small label;
+   use the carbon-safe red instead. See docs/brand-alignment.md BRAND-01. */
+.process .section-label,
+.contact .section-label {
+  color: var(--red-soft);
 }
 
 .section-label::before {
@@ -252,7 +260,7 @@ a {
 .btn--primary:hover {
   background: var(--red-deep);
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(198, 40, 40, 0.35);
+  box-shadow: 0 12px 40px rgba(234, 15, 23, 0.35);
 }
 
 .btn--outline {
@@ -509,7 +517,7 @@ a {
   inset: 0;
   z-index: 2;
   background: 
-    linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(26, 26, 26, 0.6) 50%, rgba(198, 40, 40, 0.2) 100%),
+    linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(26, 26, 26, 0.6) 50%, rgba(234, 15, 23, 0.2) 100%),
     linear-gradient(180deg, transparent 60%, var(--carbon) 100%);
 }
 
@@ -533,8 +541,8 @@ a {
   align-items: center;
   gap: 8px;
   padding: 8px 18px;
-  background: rgba(198, 40, 40, 0.15);
-  border: 1px solid rgba(198, 40, 40, 0.3);
+  background: rgba(234, 15, 23, 0.15);
+  border: 1px solid rgba(234, 15, 23, 0.3);
   border-radius: 60px;
   color: var(--red-soft);
   font-family: var(--font-display);
@@ -661,7 +669,7 @@ a {
   position: absolute;
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(198, 40, 40, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(234, 15, 23, 0.3) 0%, transparent 70%);
   border-radius: 50%;
   z-index: 1;
   animation: glow-float 5s ease-in-out infinite;
@@ -715,7 +723,7 @@ a {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.6rem;
-  color: var(--red-vibrant);
+  color: var(--red-text);
   text-align: center;
   line-height: 1.1;
 }
@@ -984,7 +992,7 @@ a {
   right: 0;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(198, 40, 40, 0.08) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(234, 15, 23, 0.08) 0%, transparent 60%);
   border-radius: 50%;
 }
 
@@ -1387,7 +1395,7 @@ a {
 .contact__channel-icon {
   width: 44px;
   height: 44px;
-  background: rgba(198, 40, 40, 0.2);
+  background: rgba(234, 15, 23, 0.2);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1466,8 +1474,8 @@ a {
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--red-vibrant);
-  background: rgba(198, 40, 40, 0.06);
-  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+  background: rgba(234, 15, 23, 0.06);
+  box-shadow: 0 0 0 3px rgba(234, 15, 23, 0.15);
 }
 
 .form-group select option {
@@ -1549,7 +1557,7 @@ a {
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--red-vibrant);
+  color: var(--red-text);
 }
 
 .press-card__outlet-icon {
@@ -1587,7 +1595,7 @@ a {
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--red-vibrant);
+  color: var(--red-text);
   letter-spacing: 0.5px;
   transition: gap var(--transition-fast);
 }
@@ -2440,7 +2448,7 @@ a {
   top: 0;
   z-index: 999;
   padding: 0.75rem 1.25rem;
-  background: #C62828;
+  background: var(--red-vibrant);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
