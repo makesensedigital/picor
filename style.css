@@ -1567,6 +1567,15 @@ a {
   color: rgba(255, 255, 255, 0.5);
 }
 
+/* Reserve space at the foot of the page so the fixed WhatsApp button
+   (.wa-float, 60px at bottom:32px) never covers the footer trust badges.
+   Desktop only — the button is hidden <=768px, where .sticky-cta takes over. */
+@media (min-width: 769px) {
+  .footer {
+    padding-bottom: 104px;
+  }
+}
+
 .footer__inner {
   display: flex;
   justify-content: space-between;
