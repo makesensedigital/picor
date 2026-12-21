@@ -1157,6 +1157,7 @@ a {
 
 .b2b__feature:hover .b2b__feature-icon {
   background: var(--red-vibrant);
+  color: var(--white);
   transform: scale(1.1);
 }
 
@@ -2474,4 +2475,28 @@ a {
   margin-top: 0.75rem;
   font-weight: 600;
   text-decoration: underline;
+}
+
+/* Brand UI icons — drawn from the external sprite images/ui-icons.svg via
+   <svg class="ic"><use href="images/ui-icons.svg#id"></svg>. Symbols use
+   currentColor, so each icon takes its container's color and sizes to 1em. */
+.ic {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.education__image-badge-icon,
+.b2b__image-badge-icon,
+.contact__channel-icon {
+  color: var(--white);
+}
+.b2b__feature-icon,
+.b2c__use-icon,
+.testimonial-card__avatar {
+  color: var(--red-vibrant);
+}
+.form-success__icon {
+  color: #25D366; /* WhatsApp green */
 }
