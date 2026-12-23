@@ -54,6 +54,62 @@
     // actually reads (DEBT-01).
     tagContainerId: "GTM-W92XXRSR",
 
+    // A CONTAINER IS NOT A MEASUREMENT. The container delivers events; something else has to
+    // receive them, and nothing in this repository can see whether anything does. A container
+    // wired to no destination passes every check here and records nothing — the exact failure the
+    // launch condition exists to prevent, arriving by the one path a check cannot watch.
+    //
+    // So name the destination, and set `eventsObserved` only once an event has been SEEN arriving
+    // there in that tool's live view. It is the same kind of attestation as
+    // `receiver.originRestricted` below: a fact somebody checked, recorded where the gate can read
+    // it (§26).
+    //
+    // LEFT EMPTY ON PURPOSE, and the empty value is the point. There is no destination: the
+    // container `GTM-W92XXRSR` is live and has been since April, and no property is connected to
+    // it — `brief.md` records the container as "Unknown — not verified" and the receiving property
+    // as "Unknown" (irreversible #1). A prose value such as "none wired yet" would satisfy this
+    // check, because it only tests for a non-empty string, and the gate would then say nothing
+    // about a site that measures nothing. The explanation belongs in this comment; the empty value
+    // belongs in the field, so the finding is raised on every run until a property is named.
+    measurementDestination: "",
+    eventsObserved: false,
+
+    // -------------------------------------------------------------------- discoverability
+    // INDEXABLE IS NOT INDEXED. Everything the gate checks is here — one h1, ordered headings,
+    // conversion text in the served markup — and none of it says the site was ever found. That
+    // evidence lives in a verified search property, which is also the only place a page that was
+    // published and then deleted can be requested out of the index.
+    //
+    // `indexed: true` requires the property to exist BEFORE publication. Coverage history starts at
+    // verification and, like measurement, cannot be reconstructed backwards.
+    //
+    // `indexed: false` is a legitimate answer — a page reached only from a paid link or a printed
+    // code. It is a DECISION with an owner and a reason, and `build-derived.mjs` writes it into
+    // robots.txt rather than leaving it here as a comment: an unregistered site and a deliberately
+    // unlisted one are indistinguishable from inside this repository, which is the whole reason
+    // this block exists (§26).
+    //
+    // ADOPTION NOTE. `indexed: true` matches what this site actually serves — `robots.txt` says
+    // `Allow: /` and `sitemap.xml` lists two URLs. What does NOT exist is the verified property, so
+    // the three fields that depend on one are left empty and their findings are carried. That is
+    // the honest shape of "meant to be found, never registered": the intent is declared, and the
+    // gate keeps saying what is missing until somebody verifies the property.
+    discoverability: {
+      indexed: true,
+      reason:
+        "the public site should be findable by the brand name and by product terms. It is not the " +
+        "main path today — brief.md records the traffic as arriving through Instagram's in-app " +
+        "browser and through links pasted into messaging — so search is additional reach rather " +
+        "than the channel the business runs on",
+      searchProperty: "",
+      verifiedBy: "",
+      owner: "Juan Torresel",
+      // True once the sitemap has been submitted in that property — the submission, not the file
+      // being generated. Verifying the property is a domain operation, so it is a human's to do
+      // (§22); what belongs here is the record that it was done.
+      sitemapSubmitted: false,
+    },
+
     // -------------------------------------------------------------------- consent
     // §26 requires the jurisdiction, the owner, the date and — the load-bearing half — THE
     // CONDITION THAT WOULD CHANGE THE ANSWER.
@@ -104,6 +160,23 @@
     // Nothing in the markup carries `?v=` today, so there is no cache invalidation at all: a
     // returning visitor gets whatever the edge held. Starts at 1 so the first wiring bumps it.
     assetVersion: 1,
+
+    // -------------------------------------------------------------------- stores / channels
+    // Where the product is sold online. These are PUBLIC provider URLs, so by §26 they live here,
+    // not loose in the markup. Each key matches a format key in facts.js. LEFT EMPTY until the
+    // listing exists: the markup links to a store ONLY when its URL is set, so there is never a
+    // dead "comprá online" button.
+    //
+    // MercadoLibre: the 1 kg listing is already published; 400 g and 750 g are pending (see the
+    // MercadoLibre handbook). Fill each with the PUBLIC listing URL
+    // (https://articulo.mercadolibre.com.ar/MLA-…).
+    stores: {
+      mercadolibre: {
+        g400: "https://articulo.mercadolibre.com.ar/MLA-4338108368-picor-aji-coreano-premium-en-polvo-gochugaru-400g-_JM",
+        g750: "https://articulo.mercadolibre.com.ar/MLA-4338108370-picor-aji-coreano-premium-en-polvo-gochugaru-750g-_JM",
+        kg1: "https://articulo.mercadolibre.com.ar/MLA-1763417743-picor-aji-coreano-premium-en-polvo-gochugaru-1kg-_JM",
+      },
+    },
   };
 
   root.SITE_CONFIG = CONFIG;

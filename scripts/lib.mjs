@@ -1,4 +1,4 @@
-// Shared helpers for the delivery gate — Handbook §26. Node stdlib only.
+// Shared helpers for the delivery gate — Handbook §26 (Static Conversion Sites). Node stdlib only.
 //
 // `config.js` and `facts.js` are browser scripts, so they cannot be imported. They are evaluated in
 // a bare `node:vm` context with nothing in it — no `document`, no `fetch`, no filesystem — which
@@ -22,8 +22,20 @@ export const loadBrowserGlobal = async (path, name) => {
   return value;
 };
 
-/** Every file under `root`, excluding version control and the gate's own machinery. */
-export const walk = async (root, skip = [".git", "node_modules", "scripts", ".github"]) => {
+/**
+ * Every file under `root`, excluding version control and the gate's own machinery.
+ *
+ * `.gate-baseline.json` is in the skip list for a reason that is not tidiness. Its keys embed the
+ * paths of the findings it records — `"check-assets|trustlogo/javascript/trustlogo.js": 1` — and
+ * every one of them reads as a quoted string ending in a scanned extension. Without this entry
+ * `check-assets` reports the baseline's own keys as files referenced but not committed, and
+ * recording those new findings writes longer paths into the same file, which produces more of them
+ * on the next run. The ratchet's first act would otherwise guarantee that it never converges.
+ *
+ * It belongs here rather than in `check-assets` so `check-config`'s placeholder scan is covered by
+ * the same line: it reads every file, and a baseline key can contain any sentinel string.
+ */
+export const walk = async (root, skip = [".git", "node_modules", "scripts", ".github", ".gate-baseline.json"]) => {
   const out = [];
   const visit = async (dir) => {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -43,7 +55,7 @@ export const ext = (path) => extname(path).toLowerCase();
 /**
  * A reporter every check shares, so the output reads the same whichever one failed.
  *
- * §20: a lint's message is INPUT TO THE NEXT TURN, not a report. Each failure therefore states the
+ * §20 (Toolchain, Code Quality and Dependency Management): a lint's message is INPUT TO THE NEXT TURN, not a report. Each failure therefore states the
  * remediation and the governing section, not only the fact.
  */
 export const reporter = (checkName) => {
@@ -55,7 +67,7 @@ export const reporter = (checkName) => {
   const JSON_MODE = process.argv.includes("--json");
 
   return {
-    fail: (what, fix, section = "§26") => failures.push({ what, fix, section }),
+    fail: (what, fix, section = "§26 (Static Conversion Sites)") => failures.push({ what, fix, section }),
     note: (message) => notes.push(message),
     finish(summary) {
       if (JSON_MODE) {
