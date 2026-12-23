@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Serif+KR:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Berkshire+Swash&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Serif+KR:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="images/ui-favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
@@ -37,7 +37,7 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#C62828">
+  <meta name="theme-color" content="#EA0F17">
 
   <script src="analytics-config.js"></script>
   <script src="analytics.js"></script>
@@ -64,24 +64,6 @@
     },
     "sameAs": [
       "https://www.instagram.com/picor.arg/"
-    ],
-    "makesOffer": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Product",
-          "name": "Gochugaru Premium Picor",
-          "description": "Ají coreano gochugaru (ají picante molido, SIN TACC) en formatos de 400g, 750g y 1kg, para restaurantes, chefs y uso hogareño. Semilla coreana, cultivado en el Valle de Lerma, Salta. Libre de gluten.",
-          "brand": { "@type": "Brand", "name": "Picor" },
-          "category": "Especias y Condimentos",
-          "countryOfOrigin": { "@type": "Country", "name": "Argentina" },
-          "additionalProperty": [
-            { "@type": "PropertyValue", "name": "Certificación", "value": "SIN TACC" },
-            { "@type": "PropertyValue", "name": "Origen de semilla", "value": "Corea" },
-            { "@type": "PropertyValue", "name": "Lugar de cultivo", "value": "Salta, Argentina" }
-          ]
-        }
-      }
     ]
   }
   </script>
@@ -95,13 +77,7 @@
   <nav class="nav" id="mainNav">
     <div class="container container--wide nav__inner">
       <a href="#hero" class="nav__logo" id="navLogo" aria-label="Picor">
-        <span class="brand-logo" aria-hidden="true">
-          <img class="brand-logo__mark" src="images/ui-logo-picor.svg" alt="" width="140" height="260">
-          <span class="brand-logo__word">
-            <span class="brand-logo__i">i</span>
-            <span class="brand-logo__cor">cor</span>
-          </span>
-        </span>
+        <img class="nav__logo-img" src="images/logo-picor-white.svg" alt="" width="132" height="66">
         <span class="sr-only">Picor</span>
       </a>
       <ul class="nav__links" id="navLinks">
@@ -110,7 +86,7 @@
         <li><a href="#proceso">Proceso</a></li>
         <li><a href="#restaurantes">Restaurantes</a></li>
         <li><a href="#kimcheros">Kimcheros</a></li>
-        <li><a href="#contacto" class="nav__cta">Contactar</a></li>
+        <li><a href="#comprar" class="nav__cta" data-analytics-event="cta_click" data-analytics-label="nav_comprar">Comprar</a></li>
       </ul>
       <div class="nav__hamburger" id="hamburger">
         <span></span>
@@ -154,14 +130,14 @@
         </p>
         
         <div class="hero__actions">
-          <a href="#contacto" class="btn btn--primary" id="heroCtaB2B" data-analytics-event="cta_click" data-analytics-label="hero_restaurante">
-            Consultar para Restaurante
+          <a href="#comprar" class="btn btn--primary" id="heroCtaBuy" data-analytics-event="cta_click" data-analytics-label="hero_comprar">
+            Comprar ahora
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
-          <a href="#kimcheros" class="btn btn--outline" id="heroCtaB2C" data-analytics-event="cta_click" data-analytics-label="hero_formatos_disponibles">
-            Ver Formatos Disponibles
+          <a href="#restaurantes" class="btn btn--outline" id="heroCtaB2B" data-analytics-event="cta_click" data-analytics-label="hero_restaurante">
+            Soy restaurante / mayorista
           </a>
         </div>
 
@@ -204,7 +180,7 @@
               <div class="education__slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
                 <img src="images/education-plato-terminado.webp" alt="Guiso coreano con tofu, hongos y caldo rojo profundo de gochugaru integrado" loading="lazy" width="800" height="993">
                 <div class="education__image-badge">
-                  <div class="education__image-badge-icon">🥘</div>
+                  <div class="education__image-badge-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-cooking"/></svg></div>
                   <div>
                     <span class="education__image-badge-text">Se integra a la receta</span><br>
                     <span class="education__image-badge-sub">Color profundo, textura aterciopelada</span>
@@ -216,7 +192,7 @@
               <div class="education__slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
                 <img src="images/education-comparativa.webp" alt="Comparativa lado a lado: ají molido común apagado vs gochugaru rojo vibrante en cucharas de madera" loading="lazy" width="800" height="993">
                 <div class="education__image-badge">
-                  <div class="education__image-badge-icon">🌶️</div>
+                  <div class="education__image-badge-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-chili"/></svg></div>
                   <div>
                     <span class="education__image-badge-text">Color y textura inconfundibles</span><br>
                     <span class="education__image-badge-sub">Más fino, más vibrante que el común</span>
@@ -228,7 +204,7 @@
               <div class="education__slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
                 <img src="images/education-uso-cocina.webp" alt="Mano espolvoreando gochugaru rojo vibrante sobre un bibimbap casero con huevo y vegetales" loading="lazy" width="800" height="993">
                 <div class="education__image-badge">
-                  <div class="education__image-badge-icon">✨</div>
+                  <div class="education__image-badge-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-sparkles"/></svg></div>
                   <div>
                     <span class="education__image-badge-text">Versátil en cualquier plato</span><br>
                     <span class="education__image-badge-sub">De guisos a salsas, sin agresividad</span>
@@ -562,7 +538,7 @@
             "El color es completamente diferente al chino. Mis clientes notan la diferencia en el kimchi desde la primera vez que lo comieron. No volvería al importado."
           </p>
           <div class="testimonial-card__author">
-            <div class="testimonial-card__avatar">🍜</div>
+            <div class="testimonial-card__avatar"><svg class="ic"><use href="images/ui-icons.svg#ic-bowl"/></svg></div>
             <div>
               <div class="testimonial-card__name">Ji-Young Park</div>
               <div class="testimonial-card__role">Chef · Restaurante coreano, CABA</div>
@@ -576,7 +552,7 @@
             "Produzco kimchi artesanal para ferias y mercados. Con Picor logré estandarizar el sabor lote a lote. La trazabilidad y la certificación SIN TACC me abrió un mercado nuevo."
           </p>
           <div class="testimonial-card__author">
-            <div class="testimonial-card__avatar">🥬</div>
+            <div class="testimonial-card__avatar"><svg class="ic"><use href="images/ui-icons.svg#ic-leaf"/></svg></div>
             <div>
               <div class="testimonial-card__name">Martina Rodríguez</div>
               <div class="testimonial-card__role">Productora de kimchi artesanal, Buenos Aires</div>
@@ -590,7 +566,7 @@
             "Empecé haciendo kimchi en casa y el cambio fue notorio. El aroma es fresco, el rojo es vibrante. Vale cada peso — es otro producto totalmente."
           </p>
           <div class="testimonial-card__author">
-            <div class="testimonial-card__avatar">🌶️</div>
+            <div class="testimonial-card__avatar"><svg class="ic"><use href="images/ui-icons.svg#ic-chili"/></svg></div>
             <div>
               <div class="testimonial-card__name">Lucas Fernández</div>
               <div class="testimonial-card__role">Foodie y kimchero casero, Rosario</div>
@@ -610,7 +586,7 @@
         <div class="b2b__image-block reveal-left">
           <img src="images/b2b-productos-grupo.webp" alt="Grupo de paquetes de Gochugaru Picor de 750 g y 1 kg para restaurantes" loading="lazy" width="850" height="638">
           <div class="b2b__image-badge">
-            <div class="b2b__image-badge-icon">🏪</div>
+            <div class="b2b__image-badge-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-store"/></svg></div>
             <div>
               <span class="b2b__image-badge-text">Formato Gastronómico</span><br>
               <span class="b2b__image-badge-sub">Paquetes de 400g, 750g y 1kg</span>
@@ -645,28 +621,28 @@
 
           <div class="b2b__features">
             <div class="b2b__feature">
-              <div class="b2b__feature-icon">📊</div>
+              <div class="b2b__feature-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-chart"/></svg></div>
               <div>
                 <div class="b2b__feature-title">Consistencia Garantizada</div>
                 <div class="b2b__feature-desc">Mismo perfil de picante y color en cada lote. Tu receta siempre sale igual.</div>
               </div>
             </div>
             <div class="b2b__feature">
-              <div class="b2b__feature-icon">🚚</div>
+              <div class="b2b__feature-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-truck"/></svg></div>
               <div>
                 <div class="b2b__feature-title">Entrega Directa en CABA</div>
                 <div class="b2b__feature-desc">Sin intermediarios. Entrega rápida y directa desde Salta.</div>
               </div>
             </div>
             <div class="b2b__feature">
-              <div class="b2b__feature-icon">👨‍🍳</div>
+              <div class="b2b__feature-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-chef"/></svg></div>
               <div>
                 <div class="b2b__feature-title">Validado por Chefs Coreanos</div>
                 <div class="b2b__feature-desc">Probado y aprobado por cocineros coreanos en Argentina.</div>
               </div>
             </div>
             <div class="b2b__feature">
-              <div class="b2b__feature-icon">📋</div>
+              <div class="b2b__feature-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-clipboard"/></svg></div>
               <div>
                 <div class="b2b__feature-title">Ficha Técnica Disponible</div>
                 <div class="b2b__feature-desc">Análisis de laboratorio, RNPA y toda la documentación para tu negocio.</div>
@@ -705,29 +681,44 @@
           
           <div class="b2c__uses">
             <div class="b2c__use-card">
-              <div class="b2c__use-icon">🥬</div>
+              <div class="b2c__use-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-leaf"/></svg></div>
               <div class="b2c__use-title">Kimchi Casero</div>
             </div>
             <div class="b2c__use-card">
-              <div class="b2c__use-icon">🍜</div>
+              <div class="b2c__use-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-bowl"/></svg></div>
               <div class="b2c__use-title">Tteokbokki</div>
             </div>
             <div class="b2c__use-card">
-              <div class="b2c__use-icon">🍲</div>
+              <div class="b2c__use-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-pot"/></svg></div>
               <div class="b2c__use-title">Kimchi Jjigae</div>
             </div>
             <div class="b2c__use-card">
-              <div class="b2c__use-icon">🌶️</div>
+              <div class="b2c__use-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-chili"/></svg></div>
               <div class="b2c__use-title">Gochujang Casero</div>
             </div>
           </div>
 
           <p class="section-desc" style="font-size: 0.92rem;">
-            <strong>Para tu cocina:</strong> ya tenemos el formato de 400 g — además de 750 g y 1 kg — ideal para uso hogareño. Escribinos para conseguirlo; muy pronto también vas a poder comprarlo online.
+            <strong>Para tu cocina:</strong> Formatos de 400 g, 750 g y 1 kg, ideales para uso hogareño. Ya podés comprarlos online en MercadoLibre.
           </p>
-          
-          <a href="#contacto" class="btn btn--primary" style="margin-top: 24px;" id="b2cCtaContacto" data-analytics-event="cta_click" data-analytics-label="b2c_quiero_probarlo">
-            Quiero Probarlo
+
+          <div class="b2c__buy" id="comprar" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+            <a href="https://articulo.mercadolibre.com.ar/MLA-4338108368-picor-aji-coreano-premium-en-polvo-gochugaru-400g-_JM" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="b2cBuyMl400" data-analytics-event="store_click" data-analytics-label="mercadolibre_g400">
+              Comprar 400 g
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </a>
+            <a href="https://articulo.mercadolibre.com.ar/MLA-4338108370-picor-aji-coreano-premium-en-polvo-gochugaru-750g-_JM" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="b2cBuyMl750" data-analytics-event="store_click" data-analytics-label="mercadolibre_g750">
+              Comprar 750 g
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </a>
+            <a href="https://articulo.mercadolibre.com.ar/MLA-1763417743-picor-aji-coreano-premium-en-polvo-gochugaru-1kg-_JM" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="b2cBuyMl1kg" data-analytics-event="store_click" data-analytics-label="mercadolibre_kg1">
+              Comprar 1 kg
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </a>
+          </div>
+
+          <a href="#contacto" class="btn btn--outline" style="margin-top: 16px;" id="b2cCtaContacto" data-analytics-event="cta_click" data-analytics-label="b2c_dudas">
+            ¿Tenés dudas? Escribinos
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
@@ -810,29 +801,29 @@
       <div class="contact__grid">
         <!-- Info -->
         <div class="contact__info reveal-left">
-          <div class="section-label">Hablemos</div>
+          <div class="section-label">Restaurantes y mayoristas</div>
           <h2 class="section-title section-title--lg">Llevá la Autenticidad<br>Coreana a Buenos Aires</h2>
           <p class="section-desc">
-            Ya sea que tengas un restaurante coreano, produzcas kimchi artesanal o simplemente ames la cocina K-Food, queremos conocerte. Escribinos y te respondemos en menos de 24 horas.
+            ¿Querés Picor para tu cocina? <a href="#comprar" style="color: inherit; text-decoration: underline;">Compralo online acá</a>. Si tenés un restaurante, producís kimchi artesanal o distribuís, escribinos: coordinamos volumen, precio mayorista y ficha técnica. Respondemos en menos de 24 horas.
           </p>
 
           <div class="contact__channels">
             <a href="mailto:info@picor.com.ar" class="contact__channel" style="text-decoration: none; color: inherit;" data-analytics-event="contact_click" data-analytics-label="email_contacto">
-              <div class="contact__channel-icon">📧</div>
+              <div class="contact__channel-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-mail"/></svg></div>
               <div>
                 <span class="contact__channel-label">Email</span>
                 <span class="contact__channel-text">info@picor.com.ar</span>
               </div>
             </a>
             <a href="https://wa.me/5491134300029" target="_blank" rel="noopener noreferrer" class="contact__channel" style="text-decoration: none; color: inherit;" data-analytics-event="contact_click" data-analytics-label="whatsapp_contacto">
-              <div class="contact__channel-icon">📱</div>
+              <div class="contact__channel-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-phone"/></svg></div>
               <div>
                 <span class="contact__channel-label">WhatsApp</span>
                 <span class="contact__channel-text">+54 9 11 3430-0029</span>
               </div>
             </a>
             <div class="contact__channel">
-              <div class="contact__channel-icon">📍</div>
+              <div class="contact__channel-icon"><svg class="ic"><use href="images/ui-icons.svg#ic-pin"/></svg></div>
               <div>
                 <span class="contact__channel-label">Origen</span>
                 <span class="contact__channel-text">Salta, Argentina</span>
@@ -846,7 +837,7 @@
           <h3 class="contact__form-title">Solicitar información</h3>
 
           <div class="form-success" id="formSuccess">
-            <div class="form-success__icon">✅</div>
+            <div class="form-success__icon"><svg class="ic"><use href="images/ui-icons.svg#ic-check-circle"/></svg></div>
             <div class="form-success__title" id="formSuccessTitle">Ya casi</div>
             <p class="form-success__desc" id="formSuccessDesc">Abrimos WhatsApp con tu mensaje escrito. <strong>Tocá enviar en WhatsApp</strong> para que nos llegue — hasta que lo hagas, no lo recibimos.</p>
             <a class="form-success__fallback" id="formSuccessLink" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp con mi mensaje</a>
@@ -873,11 +864,11 @@
                 <label for="tipo-cliente">Tipo de Cliente</label>
                 <select id="tipo-cliente" name="tipo-cliente" required>
                   <option value="" disabled selected>Seleccioná una opción</option>
-                  <option value="restaurante">🏪 Restaurante / Chef</option>
-                  <option value="distribuidor">🚚 Distribuidor</option>
-                  <option value="kimchi">🥬 Productor de Kimchi</option>
-                  <option value="dietética">💊 Dietética / Almacén Natural</option>
-                  <option value="foodie">🌶️ Foodie / Uso Personal</option>
+                  <option value="restaurante">Restaurante / Chef</option>
+                  <option value="distribuidor">Distribuidor</option>
+                  <option value="kimchi">Productor de Kimchi</option>
+                  <option value="dietética">Dietética / Almacén Natural</option>
+                  <option value="foodie">Foodie / Uso Personal</option>
                 </select>
               </div>
             </div>
@@ -897,20 +888,6 @@
               </button>
             </div>
           </form>
-
-          <!-- Foodie CTA -->
-          <div class="contact__foodie">
-            <p>
-              <strong>¿Querés el formato de 400 g para tu casa?</strong><br>
-              Dejanos tu mail y te avisamos en cuanto esté disponible en nuestra tienda online.
-            </p>
-            <div class="contact__foodie-form">
-              <input type="email" id="foodieEmail" placeholder="Tu email" aria-label="Email para notificación de tienda online">
-              <button class="btn btn--primary" type="button" id="foodieSubmit">
-                Avisarme
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -924,13 +901,7 @@
       <div class="footer__inner">
         <div class="footer__brand">
           <span class="footer__logo" aria-label="Picor">
-            <span class="brand-logo" aria-hidden="true">
-              <img class="brand-logo__mark" src="images/ui-logo-picor.svg" alt="" width="140" height="260">
-              <span class="brand-logo__word">
-                <span class="brand-logo__i">i</span>
-                <span class="brand-logo__cor">cor</span>
-              </span>
-            </span>
+            <img class="footer__logo-img" src="images/logo-picor-white.svg" alt="" width="150" height="75">
             <span class="sr-only">Picor</span>
           </span>
           <span class="footer__tagline">Gochugaru Premium Argentino</span>
@@ -965,9 +936,9 @@
 
   <!-- Sticky CTA mobile -->
   <div class="sticky-cta" id="stickyCta">
-    <span class="sticky-cta__text">¿Te interesa el producto?</span>
-    <a href="https://wa.me/5491134300029" target="_blank" rel="noopener noreferrer" class="btn btn--primary sticky-cta__btn" data-analytics-event="cta_click" data-analytics-label="sticky_whatsapp">
-      Consultar ahora
+    <span class="sticky-cta__text">¿Listo para cocinar con Picor?</span>
+    <a href="#comprar" class="btn btn--primary sticky-cta__btn" data-analytics-event="cta_click" data-analytics-label="sticky_comprar">
+      Comprar ahora
       <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
@@ -1181,32 +1152,6 @@
       contactForm.reset();
       contactForm.style.display = '';
       formSuccess.classList.remove('visible');
-    });
-
-    const foodieEmail = document.getElementById('foodieEmail');
-    const foodieSubmit = document.getElementById('foodieSubmit');
-
-    foodieSubmit.addEventListener('click', () => {
-      const mail = foodieEmail.value.trim();
-      if (!mail) {
-        alert('Ingresa tu email primero');
-        return;
-      }
-
-      // FIX-04 — misma razón que arriba: es una salida, no un alta. No existe lista de correo
-      // a la que dar de alta a nadie (OPEN-02), así que `generate_lead` describía algo que el
-      // negocio no tiene.
-      window.trackPicorEvent('messaging_intent', {
-        lead_type: 'store_waitlist',
-      });
-
-      const msg = encodeURIComponent(`Quiero que me avisen sobre la tienda online\n\nEmail: ${mail}`);
-      const waitlistUrl = `https://wa.me/5491134300029?text=${msg}`;
-
-      // FIX-03 — si el navegador bloquea la ventana, nada lo anuncia. Se lo decimos.
-      if (!window.open(waitlistUrl, '_blank')) {
-        alert('Tu navegador bloqueó la ventana de WhatsApp, así que el mensaje no salió. Escribinos directamente y te avisamos cuando abra la tienda.');
-      }
     });
   </script>
 

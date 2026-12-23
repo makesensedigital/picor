@@ -5,11 +5,11 @@
     "check-config|analytics-config.js": 1,
     "check-config|analytics.js": 2,
     "check-config|flyer-b2b.html": 1,
-    "check-config|index.html": 7,
+    "check-config|index.html": 5,
     "check-config|(repository)": 1,
     "check-markup|flyer-b2b.html": 1,
     "check-markup|index.html": 1,
-    "check-markup|style.css": 5,
+    "check-markup|style.css": 4,
     "check-assets|flyer-b2b.html": 1,
     "check-assets|index.html": 2
   }

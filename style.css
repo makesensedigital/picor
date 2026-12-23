@@ -8,10 +8,11 @@
 /* --- CSS Custom Properties (Design Tokens) --- */
 :root {
   /* Colors */
-  --red-vibrant: #C62828;
-  --red-deep: #8E0000;
+  --red-vibrant: #EA0F17;
+  --red-deep: #BD0A10;
   --red-soft: #E8503A;
-  --red-glow: rgba(198, 40, 40, 0.15);
+  --red-text: #BD0A10;
+  --red-glow: rgba(234, 15, 23, 0.15);
   
   --carbon: #1A1A1A;
   --carbon-light: #2D2D2D;
@@ -34,7 +35,6 @@
   --font-display: 'Outfit', sans-serif;
   --font-korean: 'Noto Serif KR', serif;
   --font-body: 'Inter', sans-serif;
-  --font-brand: 'Berkshire Swash', cursive;
   
   /* Spacing */
   --section-padding: clamp(60px, 8vw, 120px);
@@ -45,7 +45,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
-  --shadow-red: 0 8px 30px rgba(198, 40, 40, 0.25);
+  --shadow-red: 0 8px 30px rgba(234, 15, 23, 0.25);
   
   /* Borders */
   --radius-sm: 8px;
@@ -174,11 +174,18 @@ a {
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--red-vibrant);
+  color: var(--red-text);
   margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* On carbon sections (#1A1A1A) the brand red fails contrast for this small label;
+   use the carbon-safe red instead. See docs/brand-alignment.md BRAND-01. */
+.process .section-label,
+.contact .section-label {
+  color: var(--red-soft);
 }
 
 .section-label::before {
@@ -252,7 +259,7 @@ a {
 .btn--primary:hover {
   background: var(--red-deep);
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(198, 40, 40, 0.35);
+  box-shadow: 0 12px 40px rgba(234, 15, 23, 0.35);
 }
 
 .btn--outline {
@@ -326,73 +333,22 @@ a {
 }
 
 .nav__logo {
-  --brand-logo-text: var(--white);
   display: inline-flex;
   align-items: center;
   color: var(--white);
 }
 
-.brand-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  line-height: 1;
+/* The logotype is one SVG now (BRAND-03). Minimum rendered width 120px per the
+   toolkit; the only hover effect allowed on the mark is opacity. */
+.nav__logo-img {
+  display: block;
+  width: 132px;
+  height: auto;
+  transition: opacity var(--transition-mid);
 }
 
-.brand-logo__mark {
-  width: auto;
-  height: 1.4em;
-  flex-shrink: 0;
-  transform-origin: center;
-  transition: transform var(--transition-mid);
-  margin-right: -1px;
-  transform: translateY(2px);
-}
-
-.brand-logo__word {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-brand);
-  font-size: inherit;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  text-rendering: geometricPrecision;
-  transition: transform var(--transition-mid);
-}
-
-.brand-logo__i {
-  color: var(--red-vibrant);
-  margin-left: 0;
-  margin-right: -1px;
-}
-
-.brand-logo__cor {
-  color: var(--brand-logo-text, var(--carbon));
-}
-
-.nav__logo .brand-logo__cor,
-.footer__logo .brand-logo__cor,
-.footer__brand .brand-logo__cor {
-  color: var(--white);
-}
-
-.nav__logo .brand-logo {
-  font-size: 1.8rem;
-}
-
-.footer__logo .brand-logo,
-.footer__brand .brand-logo {
-  font-size: 2rem;
-}
-
-.nav__logo:hover .brand-logo__mark,
-.footer__logo:hover .brand-logo__mark {
-  transform: translateY(-1px) rotate(-2deg);
-}
-
-.nav__logo:hover .brand-logo__word,
-.footer__logo:hover .brand-logo__word {
-  transform: translateY(0);
+.nav__logo:hover .nav__logo-img {
+  opacity: 0.85;
 }
 
 .nav__links {
@@ -509,7 +465,7 @@ a {
   inset: 0;
   z-index: 2;
   background: 
-    linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(26, 26, 26, 0.6) 50%, rgba(198, 40, 40, 0.2) 100%),
+    linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(26, 26, 26, 0.6) 50%, rgba(234, 15, 23, 0.2) 100%),
     linear-gradient(180deg, transparent 60%, var(--carbon) 100%);
 }
 
@@ -533,8 +489,8 @@ a {
   align-items: center;
   gap: 8px;
   padding: 8px 18px;
-  background: rgba(198, 40, 40, 0.15);
-  border: 1px solid rgba(198, 40, 40, 0.3);
+  background: rgba(234, 15, 23, 0.15);
+  border: 1px solid rgba(234, 15, 23, 0.3);
   border-radius: 60px;
   color: var(--red-soft);
   font-family: var(--font-display);
@@ -661,7 +617,7 @@ a {
   position: absolute;
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(198, 40, 40, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(234, 15, 23, 0.3) 0%, transparent 70%);
   border-radius: 50%;
   z-index: 1;
   animation: glow-float 5s ease-in-out infinite;
@@ -715,7 +671,7 @@ a {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.6rem;
-  color: var(--red-vibrant);
+  color: var(--red-text);
   text-align: center;
   line-height: 1.1;
 }
@@ -984,7 +940,7 @@ a {
   right: 0;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(198, 40, 40, 0.08) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(234, 15, 23, 0.08) 0%, transparent 60%);
   border-radius: 50%;
 }
 
@@ -1201,6 +1157,7 @@ a {
 
 .b2b__feature:hover .b2b__feature-icon {
   background: var(--red-vibrant);
+  color: var(--white);
   transform: scale(1.1);
 }
 
@@ -1387,7 +1344,7 @@ a {
 .contact__channel-icon {
   width: 44px;
   height: 44px;
-  background: rgba(198, 40, 40, 0.2);
+  background: rgba(234, 15, 23, 0.2);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1466,8 +1423,8 @@ a {
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--red-vibrant);
-  background: rgba(198, 40, 40, 0.06);
-  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+  background: rgba(234, 15, 23, 0.06);
+  box-shadow: 0 0 0 3px rgba(234, 15, 23, 0.15);
 }
 
 .form-group select option {
@@ -1493,61 +1450,6 @@ a {
 .form-submit .btn {
   width: 100%;
   justify-content: center;
-}
-
-/* Foodie CTA */
-.contact__foodie {
-  margin-top: 32px;
-  padding: 28px;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: var(--radius-md);
-  border: 1px dashed rgba(255, 255, 255, 0.1);
-  text-align: center;
-}
-
-.contact__foodie p {
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1.7;
-}
-
-.contact__foodie strong {
-  color: var(--red-soft);
-}
-
-.contact__foodie-form {
-  display: flex;
-  gap: 12px;
-  margin-top: 16px;
-  max-width: 400px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.contact__foodie-form input {
-  flex: 1;
-  padding: 12px 18px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 60px;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  outline: none;
-}
-
-.contact__foodie-form input::placeholder {
-  color: rgba(255, 255, 255, 0.25);
-}
-
-.contact__foodie-form input:focus {
-  border-color: var(--red-vibrant);
-}
-
-.contact__foodie-form .btn {
-  padding: 12px 24px;
-  white-space: nowrap;
-  font-size: 0.85rem;
 }
 
 /* ============================================
@@ -1604,7 +1506,7 @@ a {
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--red-vibrant);
+  color: var(--red-text);
 }
 
 .press-card__outlet-icon {
@@ -1642,7 +1544,7 @@ a {
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--red-vibrant);
+  color: var(--red-text);
   letter-spacing: 0.5px;
   transition: gap var(--transition-fast);
 }
@@ -1666,6 +1568,15 @@ a {
   color: rgba(255, 255, 255, 0.5);
 }
 
+/* Reserve space at the foot of the page so the fixed WhatsApp button
+   (.wa-float, 60px at bottom:32px) never covers the footer trust badges.
+   Desktop only — the button is hidden <=768px, where .sticky-cta takes over. */
+@media (min-width: 769px) {
+  .footer {
+    padding-bottom: 104px;
+  }
+}
+
 .footer__inner {
   display: flex;
   justify-content: space-between;
@@ -1682,18 +1593,14 @@ a {
 }
 
 .footer__logo {
-  --brand-logo-text: var(--white);
   display: inline-flex;
   align-items: center;
 }
 
-.footer__logo .brand-logo__mark {
-  width: 34px;
-  height: 60px;
-}
-
-.footer__logo .brand-logo__word {
-  font-size: 2.45rem;
+.footer__logo-img {
+  display: block;
+  width: 150px;
+  height: auto;
 }
 
 .footer__tagline {
@@ -1892,7 +1799,7 @@ a {
   position: absolute;
   top: 20px;
   left: 28px;
-  font-family: var(--font-brand);
+  font-family: var(--font-display);
   font-size: 5rem;
   color: var(--red-glow);
   line-height: 1;
@@ -2369,15 +2276,6 @@ a {
     display: flex;
   }
 
-  .brand-logo__mark {
-    width: 36px;
-    height: 64px;
-  }
-
-  .brand-logo__word {
-    font-size: 2.55rem;
-  }
-
   .nav__links {
     display: none;
     position: fixed;
@@ -2447,15 +2345,6 @@ a {
 }
 
 @media (max-width: 480px) {
-  .brand-logo__mark {
-    width: 32px;
-    height: 56px;
-  }
-
-  .brand-logo__word {
-    font-size: 2.15rem;
-  }
-
   .footer__brand {
     justify-content: center;
   }
@@ -2482,10 +2371,6 @@ a {
     justify-content: center;
   }
   
-  .contact__foodie-form {
-    flex-direction: column;
-  }
-
 }
 
 /* ============================================
@@ -2499,7 +2384,7 @@ a {
   top: 0;
   z-index: 999;
   padding: 0.75rem 1.25rem;
-  background: #C62828;
+  background: var(--red-vibrant);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -2590,4 +2475,28 @@ a {
   margin-top: 0.75rem;
   font-weight: 600;
   text-decoration: underline;
+}
+
+/* Brand UI icons — drawn from the external sprite images/ui-icons.svg via
+   <svg class="ic"><use href="images/ui-icons.svg#id"></svg>. Symbols use
+   currentColor, so each icon takes its container's color and sizes to 1em. */
+.ic {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.education__image-badge-icon,
+.b2b__image-badge-icon,
+.contact__channel-icon {
+  color: var(--white);
+}
+.b2b__feature-icon,
+.b2c__use-icon,
+.testimonial-card__avatar {
+  color: var(--red-vibrant);
+}
+.form-success__icon {
+  color: #25D366; /* WhatsApp green */
 }

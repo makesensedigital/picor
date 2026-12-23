@@ -8,6 +8,10 @@
 # rewriting history and rotating whatever was exposed — not a deletion commit.
 
 # Internal brand and design material — never published
+#
+# NOT covered, on purpose: brand/ (lowercase). Decided 2026-11-30 by Juan Torresel — the production
+# logo set and its tokens are tracked and therefore served. See docs/brand-toolkit.md for what that
+# costs and what still stays out. Print masters and editable sources belong below, not in brand/.
 Branding/
 *.ai
 *.psd
