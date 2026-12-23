@@ -86,7 +86,7 @@
         <li><a href="#proceso">Proceso</a></li>
         <li><a href="#restaurantes">Restaurantes</a></li>
         <li><a href="#kimcheros">Kimcheros</a></li>
-        <li><a href="#contacto" class="nav__cta">Contactar</a></li>
+        <li><a href="#comprar" class="nav__cta" data-analytics-event="cta_click" data-analytics-label="nav_comprar">Comprar</a></li>
       </ul>
       <div class="nav__hamburger" id="hamburger">
         <span></span>
@@ -130,14 +130,14 @@
         </p>
         
         <div class="hero__actions">
-          <a href="#contacto" class="btn btn--primary" id="heroCtaB2B" data-analytics-event="cta_click" data-analytics-label="hero_restaurante">
-            Consultar para Restaurante
+          <a href="#comprar" class="btn btn--primary" id="heroCtaBuy" data-analytics-event="cta_click" data-analytics-label="hero_comprar">
+            Comprar ahora
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
-          <a href="#kimcheros" class="btn btn--outline" id="heroCtaB2C" data-analytics-event="cta_click" data-analytics-label="hero_formatos_disponibles">
-            Ver Formatos Disponibles
+          <a href="#restaurantes" class="btn btn--outline" id="heroCtaB2B" data-analytics-event="cta_click" data-analytics-label="hero_restaurante">
+            Soy restaurante / mayorista
           </a>
         </div>
 
@@ -697,7 +697,7 @@
             <strong>Para tu cocina:</strong> Formatos de 400 g, 750 g y 1 kg, ideales para uso hogareño. Ya podés comprarlos online en MercadoLibre.
           </p>
 
-          <div class="b2c__buy" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+          <div class="b2c__buy" id="comprar" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
             <a href="https://articulo.mercadolibre.com.ar/MLA-4338108368-picor-aji-coreano-premium-en-polvo-gochugaru-400g-_JM" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="b2cBuyMl400" data-analytics-event="store_click" data-analytics-label="mercadolibre_g400">
               Comprar 400 g
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -712,8 +712,8 @@
             </a>
           </div>
 
-          <a href="#contacto" class="btn btn--outline" style="margin-top: 16px;" id="b2cCtaContacto" data-analytics-event="cta_click" data-analytics-label="b2c_quiero_probarlo">
-            Quiero Probarlo
+          <a href="#contacto" class="btn btn--outline" style="margin-top: 16px;" id="b2cCtaContacto" data-analytics-event="cta_click" data-analytics-label="b2c_dudas">
+            ¿Tenés dudas? Escribinos
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
@@ -796,10 +796,10 @@
       <div class="contact__grid">
         <!-- Info -->
         <div class="contact__info reveal-left">
-          <div class="section-label">Hablemos</div>
+          <div class="section-label">Restaurantes y mayoristas</div>
           <h2 class="section-title section-title--lg">Llevá la Autenticidad<br>Coreana a Buenos Aires</h2>
           <p class="section-desc">
-            Ya sea que tengas un restaurante coreano, produzcas kimchi artesanal o simplemente ames la cocina K-Food, queremos conocerte. Escribinos y te respondemos en menos de 24 horas.
+            ¿Querés Picor para tu cocina? <a href="#comprar" style="color: inherit; text-decoration: underline;">Compralo online acá</a>. Si tenés un restaurante, producís kimchi artesanal o distribuís, escribinos: coordinamos volumen, precio mayorista y ficha técnica. Respondemos en menos de 24 horas.
           </p>
 
           <div class="contact__channels">
@@ -931,9 +931,9 @@
 
   <!-- Sticky CTA mobile -->
   <div class="sticky-cta" id="stickyCta">
-    <span class="sticky-cta__text">¿Te interesa el producto?</span>
-    <a href="https://wa.me/5491134300029" target="_blank" rel="noopener noreferrer" class="btn btn--primary sticky-cta__btn" data-analytics-event="cta_click" data-analytics-label="sticky_whatsapp">
-      Consultar ahora
+    <span class="sticky-cta__text">¿Listo para cocinar con Picor?</span>
+    <a href="#comprar" class="btn btn--primary sticky-cta__btn" data-analytics-event="cta_click" data-analytics-label="sticky_comprar">
+      Comprar ahora
       <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </div>
